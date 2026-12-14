@@ -5,10 +5,9 @@ from urllib.error import HTTPError
 from flask import Flask, request, render_template_string
 from deobfuscator import deobfuscate, unescape
 
-LIMIT = 500_000
-app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = 2_000_000
-app.config["MAX_FORM_MEMORY_SIZE"] = 2_000_000
+LIMIT = 4_000_000
+app.config["MAX_CONTENT_LENGTH"] = 16_000_000
+app.config["MAX_FORM_MEMORY_SIZE"] = 16_000_000
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *a): return None
